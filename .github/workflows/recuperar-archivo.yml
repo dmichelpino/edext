@@ -1,0 +1,30 @@
+name: Recuperar web antigua del archivo
+
+# Se ejecuta al subir cambios a la rama "recuperar-archivo" (o a mano desde la pestaña Actions).
+# Descarga páginas, imágenes y PDFs desde web.archive.org y los guarda en la carpeta archivo/ de esa rama.
+on:
+  push:
+    branches: [recuperar-archivo]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  recuperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar del archivo
+        run: python scripts/recuperar_archivo.py
+      - name: Guardar en la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add archivo
+          git commit -m "Copia de la web antigua desde web.archive.org [skip ci]" || echo "Nada nuevo"
+          git push
