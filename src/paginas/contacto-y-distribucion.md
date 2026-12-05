@@ -16,7 +16,7 @@ https://www.traficantes.net/</p>
 <p>Dirección: Calle de la Esperanza, 5, 28012 Madrid<br />
 Horarios de Atención: lunes a viernes: 10:30 a 14:00 · 17:00 a 20:30 hrs.</p>
 <blockquote class="wp-embedded-content" data-secret="G1mztM4crm"><p><a href="https://nosaltres.info/libreria-eleutheria/">LIBRERÍA ELEUTHERIA</a></p></blockquote>
-<p><iframe class="wp-embedded-content" sandbox="allow-scripts" security="restricted" style="position: absolute; clip: rect(1px, 1px, 1px, 1px);" title="«LIBRERÍA ELEUTHERIA» — Ateneo Cooperativo Nosaltres" src="https://nosaltres.info/libreria-eleutheria/embed/#?secret=G1mztM4crm" data-secret="G1mztM4crm" width="580" height="327" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe></p>
+
 <h3>Pedidos y contacto:</h3>
 <p style="text-align: justify">Para hacer un pedido/contactar con nosotros, podéis hacerlo a través del siguiente enlace: <a href="https://t.co/vhOuqfkK8X">https://edicionesextaticas.square.site/s/shop</a>. Si hubiese cualquier problema con el pago, podéis contactarnos a través de un MD en Twitter: @edextaticas. Asimismo, se darán opciones mensuales de recogida en mano en el centro de Madrid, ya que no siempre están disponibles en puntos de venta en físico.</p>
 <h3>Distribuidoras:</h3>

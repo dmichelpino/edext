@@ -18,7 +18,7 @@ clases_body: "search custom-background wp-custom-logo wp-embed-responsive wp-the
 	window.addEventListener('DOMContentLoaded', function () {
 		var q = new URLSearchParams(location.search).get('q') || '';
 		document.getElementById('termino-busqueda').textContent = q ? '«' + q + '»' : '';
-		var ui = new PagefindUI({ element: '#buscador', showSubResults: true, showImages: false,
+		var ui = new PagefindUI({ element: '#buscador', baseUrl: '{{ "/" | url }}', showSubResults: true, showImages: false,
 			translations: { placeholder: 'Buscar…', zero_results: 'No hay resultados para [SEARCH_TERM]', many_results: '[COUNT] resultados para [SEARCH_TERM]', one_result: '[COUNT] resultado para [SEARCH_TERM]', load_more: 'Más resultados', search_label: 'Buscar en la web', clear_search: 'Borrar' } });
 		if (q) ui.triggerSearch(q);
 	});

@@ -23,7 +23,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Construir la web
+        run: |
+          # Con dominio propio (src/CNAME) la web está en la raíz; si no, en /edext/
+          if [ -s src/CNAME ]; then export PATH_PREFIX=/; else export PATH_PREFIX=/${GITHUB_REPOSITORY#*/}/; fi
+          npm run build
       - name: Subir a gh-pages
         run: |
           cd _site

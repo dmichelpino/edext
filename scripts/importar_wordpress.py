@@ -73,6 +73,8 @@ def contenido(html_pagina):
     html = html_pagina[i:j]
     html = re.sub(r"<!-- Social Sharing.*?<!-- / Social Sharing By Danny -->", "", html, flags=re.S)
     html = re.sub(r'<p class="dvk-social-sharing.*?</p>', "", html, flags=re.S)
+    # iframes ocultos de las incrustaciones de WordPress (queda el enlace del blockquote)
+    html = re.sub(r'<p>\s*<iframe[^>]*class="wp-embedded-content"[^>]*>\s*</iframe>\s*</p>', "", html)
     return arreglar_urls(html).strip()
 
 
@@ -228,6 +230,7 @@ def plantillas(portada):
         "\t\t<link rel=\"icon\" href=\"/files/2024/08/cropped-Picsart_24-08-07_03-39-56-325-32x32.png\" sizes=\"32x32\" />\n"
         "\t\t<link rel=\"icon\" href=\"/files/2024/08/cropped-Picsart_24-08-07_03-39-56-325-192x192.png\" sizes=\"192x192\" />\n"
         "\t\t<link rel=\"apple-touch-icon\" href=\"/files/2024/08/cropped-Picsart_24-08-07_03-39-56-325-180x180.png\" />\n"
+        "\t\t<link rel=\"stylesheet\" href=\"/assets/wp/block-library.css\" />\n"
         "\t\t<link rel=\"stylesheet\" href=\"/assets/css/wp-bloques.css\" />\n"
         "\t\t<link rel=\"stylesheet\" href=\"/assets/tema/style.css\" />\n"
         "\t\t<link rel=\"stylesheet\" href=\"/assets/tema/hijo.css\" />\n"

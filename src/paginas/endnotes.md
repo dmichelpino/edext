@@ -24,6 +24,6 @@ clases_body: wp-singular page-template page-template-templates page-template-tem
 </div>
 <div class="apost">
 <blockquote class="wp-embedded-content" data-secret="l8wuZSbGcX"><p><a href="/post/textos-y-traducciones/tesis-de-los-angeles/">Tesis de Los Ángeles</a></p></blockquote>
-<p><iframe loading="lazy" class="wp-embedded-content" sandbox="allow-scripts" security="restricted" style="position: absolute; visibility: hidden;" title="«Tesis de Los Ángeles» — Ediciones Extáticas" src="/post/textos-y-traducciones/tesis-de-los-angeles/embed/#?secret=oAdf34IjPW#?secret=l8wuZSbGcX" data-secret="l8wuZSbGcX" width="580" height="327" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe></p>
+
 </div>
 </div>

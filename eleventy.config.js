@@ -7,6 +7,7 @@ const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
 const POR_PAGINA = 10;
 
 import { readFileSync } from "node:fs";
+import { HtmlBasePlugin } from "@11ty/eleventy";
 
 // Etiquetas cuyo nombre en la dirección no sale automáticamente del nombre
 const SLUGS_ETIQUETAS = JSON.parse(readFileSync("src/_data/slugs_etiquetas.json", "utf-8"));
@@ -54,6 +55,9 @@ function paginar(entradas, base, info) {
 }
 
 export default function (eleventyConfig) {
+  // Mientras no haya dominio propio, la web vive en https://dmichelpino.github.io/edext/
+  // y todas las direcciones internas llevan delante /edext/ (lo hace este plugin).
+  eleventyConfig.addPlugin(HtmlBasePlugin);
   // El cuerpo de páginas y entradas es HTML (como en WordPress): no se procesa como Markdown.
   const soloHtml = { render: (str) => str, set() { return this; }, disable() { return this; }, enable() { return this; }, use() { return this; } };
   eleventyConfig.setLibrary("md", soloHtml);
@@ -144,6 +148,7 @@ export default function (eleventyConfig) {
   });
 
   return {
+    pathPrefix: process.env.PATH_PREFIX || "/",
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
     markdownTemplateEngine: false,
     htmlTemplateEngine: "njk",

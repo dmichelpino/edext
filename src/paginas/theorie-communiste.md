@@ -22,6 +22,6 @@ clases_body: wp-singular page-template page-template-templates page-template-tem
 <div class="avac"></div>
 <div class="apost">
 <blockquote class="wp-embedded-content" data-secret="OeLxIPdrem"><p><a href="/post/textos-y-traducciones/conspiracionismo-en-general-y-la-pandemia-en-particular/">Conspiracionismo en general y la pandemia en particular</a></p></blockquote>
-<p><iframe class="wp-embedded-content" sandbox="allow-scripts" security="restricted" style="position: absolute; clip: rect(1px, 1px, 1px, 1px);" title="«Conspiracionismo en general y la pandemia en particular» — Ediciones Extáticas" src="/post/textos-y-traducciones/conspiracionismo-en-general-y-la-pandemia-en-particular/embed/#?secret=XKK7TM0Jhe#?secret=OeLxIPdrem" data-secret="OeLxIPdrem" width="580" height="327" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe></p>
+
 </div>
 </div>
