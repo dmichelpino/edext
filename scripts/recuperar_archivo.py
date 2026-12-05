@@ -13,7 +13,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HOST = "https://edicionesextaticas.noblogs.org"
-TIMESTAMPS = ["20260222184013", "2026", "2025"]
+TIMESTAMPS = ["20260222184013", "2026"]
 OUT = "archivo"
 
 
@@ -21,10 +21,10 @@ def fetch(path):
     last = None
     for ts in TIMESTAMPS:
         url = f"https://web.archive.org/web/{ts}id_/{HOST}{path}"
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "edext-recuperacion/1.0"})
-                with urllib.request.urlopen(req, timeout=180) as r:
+                with urllib.request.urlopen(req, timeout=90) as r:
                     return r.read()
             except urllib.error.HTTPError as e:
                 last = f"{e.code}"
@@ -55,19 +55,29 @@ def job(item):
     return path, len(data)
 
 
+def guardar(msg):
+    """Hace commit y push de lo descargado hasta ahora (si se ejecuta en GitHub Actions)."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    os.system("git add archivo && git commit -q -m '" + msg + " [skip ci]' && git push -q")
+
+
 def main():
     urls = json.load(open("scripts/archivo-urls.json", encoding="utf-8"))
-    items = [(p, True) for p in urls["pages"]] + [(a, False) for a in urls["assets"]]
+    items = [(a, False) for a in urls["assets"]] + [(p, True) for p in urls["pages"]]
     fails = []
-    with ThreadPoolExecutor(max_workers=4) as ex:
-        futures = [ex.submit(job, it) for it in items]
-        for fut in futures:
-            try:
-                path, info = fut.result()
-                print("OK ", path, info, flush=True)
-            except Exception as e:  # noqa: BLE001
-                print("ERR", e, flush=True)
-                fails.append(str(e))
+    lote = 20
+    for i in range(0, len(items), lote):
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            futures = [ex.submit(job, it) for it in items[i:i + lote]]
+            for fut in futures:
+                try:
+                    path, info = fut.result()
+                    print("OK ", path, info, flush=True)
+                except Exception as e:  # noqa: BLE001
+                    print("ERR", e, flush=True)
+                    fails.append(str(e))
+        guardar(f"Archivo: lote {i // lote + 1}")
     with open(os.path.join(OUT, "fallos.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(fails))
     print(f"{len(items) - len(fails)} de {len(items)} descargados")
