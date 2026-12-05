@@ -1,0 +1,4 @@
+{%- set minimo = collections.etiquetas | cuenta_min -%}{%- set maximo = collections.etiquetas | cuenta_max -%}
+<div class="widget widget_tag_cloud"><div class="widget-content"><h2 class="widget-title subheading heading-size-3">Etiquetas</h2><nav aria-label="Etiquetas"><div class="tagcloud">{% for t in collections.etiquetas %}<a href="/post/tag/{{ t.slug }}/" class="tag-cloud-link tag-link-position-{{ loop.index }}" style="font-size: {{ t.entradas.length | tamano_etiqueta(minimo, maximo) }}pt;" aria-label="{{ t.nombre }} ({{ t.entradas.length }} elemento{% if t.entradas.length != 1 %}s{% endif %})">{{ t.nombre }}</a>
+{% endfor %}</div>
+</nav></div></div>

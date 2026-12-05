@@ -1,0 +1,12 @@
+---
+pagination:
+  data: redirecciones
+  size: 1
+  alias: r
+permalink: "{{ r.desde }}index.html"
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Redirigiendo…</title>
+<link rel="canonical" href="{{ r.hacia }}"><meta http-equiv="refresh" content="0; url={{ r.hacia }}"></head>
+<body><p><a href="{{ r.hacia }}">Esta página se ha movido aquí.</a></p></body></html>

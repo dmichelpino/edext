@@ -1,0 +1,114 @@
+# Configuración de Pages CMS (https://app.pagescms.org)
+# Define qué se puede editar desde el editor web y con qué campos.
+
+media:
+  input: src/files
+  output: /files
+
+content:
+  - name: entradas
+    label: Entradas
+    type: collection
+    path: src/entradas
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, categorias]
+      primary: title
+      sort: [date, title]
+      search: [title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Fecha
+        type: date
+        required: true
+      - name: categorias
+        label: Categorías
+        description: La primera categoría es la que aparece en la dirección de la entrada.
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - { value: general, label: General }
+            - { value: textos-y-traducciones, label: Textos y traducciones }
+            - { value: materiales-propios, label: Materiales propios }
+      - name: etiquetas
+        label: Etiquetas
+        description: Una por línea. Si la etiqueta ya existe, escríbela igual (mayúsculas y tildes incluidas).
+        type: string
+        list: true
+      - name: borrador
+        label: Borrador (no se publica)
+        type: boolean
+        default: false
+      - name: wp_id
+        label: Identificador antiguo
+        type: string
+        hidden: true
+      - name: body
+        label: Texto
+        description: En las entradas antiguas, usa el modo «Source» (código) para no perder alineaciones y estilos.
+        type: rich-text
+        options:
+          format: html
+
+  - name: paginas
+    label: Páginas (catálogo, libros, autores…)
+    type: collection
+    path: src/paginas
+    filename: "{primary}.md"
+    view:
+      fields: [title, permalink]
+      primary: title
+      sort: [title]
+      search: [title]
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: permalink
+        label: Dirección
+        description: "Por ejemplo /mi-libro/. Si se deja vacío se usa el nombre del archivo."
+        type: string
+      - name: plantilla
+        label: Ancho
+        type: select
+        default: ancho-completo
+        options:
+          values:
+            - { value: ancho-completo, label: Ancho completo (fichas y catálogo) }
+            - { value: normal, label: Columna de texto (páginas de texto) }
+      - name: wp_id
+        label: Identificador antiguo
+        type: string
+        hidden: true
+      - name: clases_body
+        label: Clases antiguas
+        type: string
+        hidden: true
+      - name: body
+        label: Contenido (HTML)
+        description: Igual que la pestaña «Texto» de WordPress. Para añadir un libro al catálogo, copia un bloque <div class="port">…</div> y cambia el enlace y la portada.
+        type: code
+        options:
+          format: html
+
+  - name: enlaces
+    label: Enlaces de interés (pie de página)
+    type: file
+    path: src/_includes/partials/enlaces.html
+    format: code
+
+  - name: estilos
+    label: CSS personalizado
+    type: file
+    path: src/assets/css/personalizado.css
+    format: code

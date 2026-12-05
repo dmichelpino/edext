@@ -1,0 +1,8 @@
+<div class="widget widget_archive"><div class="widget-content"><h2 class="widget-title subheading heading-size-3">Archivos</h2><nav aria-label="Archivos">
+			<ul>
+			{%- for m in collections.meses %}
+					<li><a href='/post/{{ m.clave }}/'>{{ m.nombre }}</a></li>
+			{%- endfor %}
+			</ul>
+
+			</nav></div></div>

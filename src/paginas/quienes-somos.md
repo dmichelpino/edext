@@ -1,0 +1,12 @@
+---
+title: Sobre nosotros
+permalink: /quienes-somos/
+plantilla: normal
+wp_id: post-27
+clases_body: wp-singular page-template-default page page-id-27 custom-background wp-custom-logo wp-embed-responsive wp-theme-twentytwenty wp-child-theme-twentytwenty-child es-ES singular enable-search-modal missing-post-thumbnail has-no-pagination not-showing-comments show-avatars footer-top-visible
+---
+<div class="about"><img decoding="async" class="alignnone wp-image-1511 size-large" src="/files/2024/08/Picsart_24-08-07_03-39-56-325-1024x1024.png" alt="" width="580" height="580" srcset="/files/2024/08/Picsart_24-08-07_03-39-56-325-1024x1024.png 1024w, /files/2024/08/Picsart_24-08-07_03-39-56-325-300x300.png 300w, /files/2024/08/Picsart_24-08-07_03-39-56-325-150x150.png 150w, /files/2024/08/Picsart_24-08-07_03-39-56-325-768x768.png 768w, /files/2024/08/Picsart_24-08-07_03-39-56-325.png 1080w" sizes="(max-width: 580px) 100vw, 580px" /></div>
+<p>Ediciones Extáticas es una editorial militante que busca poner a disposición del proletariado hispanohablante una teoría marxista aterrizada en el contexto de nuestra coyuntura actual. Quienes la conformamos tratamos de investigar, traducir, editar, diseñar, maquetar y/o distribuir desde la firme convicción de que el contenido publicado puede esclarecer debates y facilitar el rearme del comunismo como agente político independiente.</p>
+<p>El adjetivo «extático», que en su acepción original denotaba el gesto político que desformaliza la necesidad hostil de ser un objeto de representación, lo que ahora quiere hacer resonar es la actitud que adoptamos hacia la cultura como ese mundo frente al que nos posicionamos desde nuestra irremediable implicación en él. Si bien ha quedado atrás aquella primera fase de la editorial en la que pretendíamos extrapolar la política extática que en Tiqqun acaba ocupando una posición de exterioridad respecto a la historia que nos constituye, reivindicamos con cierto orgullo la dimensión más afectiva del término.</p>
+<p>Desde su surgimiento en 2019, los procesos técnicos, la deliberación de los textos y la orientación de nuestra actividad han evolucionado sustancialmente, pero lo que sí perdura es la voluntad de construir una comunidad en torno al libro comunista desde el cuestionamiento mismo de lo que implica hoy difundir literatura revolucionaria. Agradecemos infinitamente a toda esa red difusa de colaboradoras, que han venido o <a href="/colabora/">están por venir</a>, por organizarse en torno a una tarea que creemos tan importante.</p>
+<p>&nbsp;</p>

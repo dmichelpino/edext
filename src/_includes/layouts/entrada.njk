@@ -1,0 +1,76 @@
+---
+layout: layouts/base.njk
+---
+{%- set idArt = wp_id or ("post-" + page.fileSlug) -%}
+{%- set e = { data: { title: title, categorias: categorias }, url: page.url, date: page.date } -%}
+<article class="{{ idArt }} post type-post status-publish format-standard hentry {% for c in categorias %}category-{{ c }} {% endfor %}es-ES" id="{{ idArt }}">
+
+	
+{% set enlace = false %}{% include "partials/cabecera-entrada.njk" %}
+
+	<div class="post-inner thin ">
+
+		<div class="entry-content">
+
+			{{ content | safe }}
+
+		</div><!-- .entry-content -->
+
+	</div><!-- .post-inner -->
+
+	<div class="section-inner">
+		{% if etiquetas and etiquetas.length %}
+		<div class="post-meta-wrapper post-meta-single post-meta-single-bottom">
+
+			<ul class="post-meta">
+
+									<li class="post-tags meta-wrapper">
+						<span class="meta-icon">
+							<span class="screen-reader-text">
+								Etiquetas							</span>
+							{% include "iconos/etiquetas.svg" %}						</span>
+						<span class="meta-text">
+							{% for t in etiquetas %}<a href="/post/tag/{{ t | slug }}/" rel="tag">{{ t }}</a>{% if not loop.last %}, {% endif %}{% endfor %}						</span>
+					</li>
+					
+			</ul><!-- .post-meta -->
+
+		</div><!-- .post-meta-wrapper -->
+		{% endif %}
+	</div><!-- .section-inner -->
+
+	{%- set lista = collections.entradas -%}
+	{%- set anterior = false -%}{%- set siguiente = false -%}
+	{%- for x in lista -%}
+		{%- if x.url == page.url -%}
+			{%- if not loop.first -%}{%- set siguiente = lista[loop.index0 - 1] -%}{%- endif -%}
+			{%- if not loop.last -%}{%- set anterior = lista[loop.index0 + 1] -%}{%- endif -%}
+		{%- endif -%}
+	{%- endfor %}
+	{% if anterior or siguiente %}
+	<nav class="pagination-single section-inner{% if not (anterior and siguiente) %} only-one{% endif %}{% if anterior and not siguiente %} only-prev{% endif %}{% if siguiente and not anterior %} only-next{% endif %}" aria-label="Entrada">
+
+		<hr class="styled-separator is-style-wide" aria-hidden="true" />
+
+		<div class="pagination-single-inner">
+
+			{% if anterior %}
+				<a class="previous-post" href="{{ anterior.url }}">
+					<span class="arrow" aria-hidden="true">&larr;</span>
+					<span class="title"><span class="title-inner">{{ anterior.data.title }}</span></span>
+				</a>
+			{% endif %}
+			{% if siguiente %}
+				<a class="next-post" href="{{ siguiente.url }}">
+					<span class="arrow" aria-hidden="true">&rarr;</span>
+						<span class="title"><span class="title-inner">{{ siguiente.data.title }}</span></span>
+				</a>
+			{% endif %}
+		</div><!-- .pagination-single-inner -->
+
+		<hr class="styled-separator is-style-wide" aria-hidden="true" />
+
+	</nav><!-- .pagination-single -->
+	{% endif %}
+
+</article><!-- .post -->

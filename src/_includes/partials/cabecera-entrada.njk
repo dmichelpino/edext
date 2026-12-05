@@ -1,0 +1,44 @@
+{#- Cabecera de una entrada (categoría, título, autor y fecha). Variables: e (entrada), enlace (true en listados) -#}
+<header class="entry-header has-text-align-center{% if not enlace %} header-footer-group{% endif %}">
+
+	<div class="entry-header-inner section-inner medium">
+
+		
+			<div class="entry-categories">
+				<span class="screen-reader-text">
+					Categorías				</span>
+				<div class="entry-categories-inner">
+					{% for c in (e.data.categorias or ["general"]) %}<a href="/post/category/{{ c }}/" rel="category tag">{{ nombres_categorias[c] or c }}</a> {% endfor %}				</div><!-- .entry-categories-inner -->
+			</div><!-- .entry-categories -->
+
+			{% if enlace %}<h2 class="entry-title heading-size-1"><a href="{{ e.url }}">{{ e.data.title }}</a></h2>{% else %}<h1 class="entry-title">{{ e.data.title }}</h1>{% endif %}
+		<div class="post-meta-wrapper post-meta-single post-meta-single-top">
+
+			<ul class="post-meta">
+
+									<li class="post-author meta-wrapper">
+						<span class="meta-icon">
+							<span class="screen-reader-text">
+								Autor de la entrada							</span>
+							{% include "iconos/autor.svg" %}						</span>
+						<span class="meta-text">
+							Por <a href="/post/author/edextaticas/">Ediciones Extáticas</a>						</span>
+					</li>
+										<li class="post-date meta-wrapper">
+						<span class="meta-icon">
+							<span class="screen-reader-text">
+								Fecha de la entrada							</span>
+							{% include "iconos/fecha.svg" %}						</span>
+						<span class="meta-text">
+							<a href="{{ e.url }}">{{ e.date | fecha_corta }}</a>
+						</span>
+					</li>
+					
+			</ul><!-- .post-meta -->
+
+		</div><!-- .post-meta-wrapper -->
+
+		
+	</div><!-- .entry-header-inner -->
+
+</header><!-- .entry-header -->

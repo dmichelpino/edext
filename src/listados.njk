@@ -1,0 +1,65 @@
+---
+pagination:
+  data: collections.listados
+  size: 1
+  alias: l
+  addAllPagesToCollections: false
+permalink: "{{ l.url }}"
+layout: layouts/base.njk
+eleventyComputed:
+  title: "{{ l.titulo }}"
+  clases_body: "{% if l.tipo == 'blog' %}blog{% else %}archive {{ l.tipo }}{% if l.slug %} {{ l.tipo }}-{{ l.slug }}{% endif %}{% endif %}{% if l.numero > 1 %} paged paged-{{ l.numero }}{% endif %} custom-background wp-custom-logo wp-embed-responsive wp-theme-twentytwenty wp-child-theme-twentytwenty-child es-ES enable-search-modal has-no-pagination showing-comments show-avatars footer-top-visible"
+---
+{% if l.tipo != 'blog' %}
+		<header class="archive-header has-text-align-center header-footer-group">
+
+			<div class="archive-header-inner section-inner medium">
+
+									<h1 class="archive-title"><span class="color-accent">{{ l.etiqueta }}</span> <span>{{ l.titulo }}</span></h1>
+				
+				
+			</div><!-- .archive-header-inner -->
+
+		</header><!-- .archive-header -->
+
+		{% endif %}
+{% for e in l.entradas %}
+{%- set idArt = e.data.wp_id or ("post-" + e.page.fileSlug) %}
+<article class="{{ idArt }} post type-post status-publish format-standard hentry {% for c in e.data.categorias %}category-{{ c }} {% endfor %}es-ES" id="{{ idArt }}">
+
+	
+{% set enlace = true %}{% include "partials/cabecera-entrada.njk" %}
+
+	<div class="post-inner thin ">
+
+		<div class="entry-content">
+
+			<p>{{ e.content | extracto | safe }}</p>
+
+		</div><!-- .entry-content -->
+
+	</div><!-- .post-inner -->
+
+	<div class="section-inner">
+		
+	</div><!-- .section-inner -->
+
+	
+</article><!-- .post -->
+{% if not loop.last %}<hr class="post-separator styled-separator is-style-wide section-inner" aria-hidden="true" />
+{% endif %}
+{% endfor %}
+{% if l.total > 1 %}
+	<div class="pagination-wrapper section-inner">
+
+		<hr class="styled-separator pagination-separator is-style-wide" aria-hidden="true" />
+
+		
+	<nav class="navigation pagination" aria-label="Paginación de entradas">
+		<h2 class="screen-reader-text">Paginación de entradas</h2>
+		<div class="nav-links">{% if l.numero > 1 %}<a class="prev page-numbers" href="{% if l.numero == 2 %}{{ l.base }}{% else %}{{ l.base }}page/{{ l.numero - 1 }}/{% endif %}"><span aria-hidden="true">&larr;</span> <span class="nav-prev-text">Entradas <span class="nav-short">siguientes</span></span></a>
+{% else %}<span class="prev page-numbers placeholder" aria-hidden="true"><span aria-hidden="true">&larr;</span> <span class="nav-prev-text">Entradas <span class="nav-short">siguientes</span></span></span>{% endif %}{% for n in range(1, l.total + 1) %}{% if n == l.numero %}<span aria-current="page" class="page-numbers current">{{ n }}</span>{% else %}<a class="page-numbers" href="{% if n == 1 %}{{ l.base }}{% else %}{{ l.base }}page/{{ n }}/{% endif %}">{{ n }}</a>
+{% endif %}{% endfor %}{% if l.numero < l.total %}<a class="next page-numbers" href="{{ l.base }}page/{{ l.numero + 1 }}/"><span class="nav-next-text">Entradas <span class="nav-short">anteriores</span></span> <span aria-hidden="true">&rarr;</span></a>{% else %}<span class="next page-numbers placeholder" aria-hidden="true"><span class="nav-next-text">Entradas <span class="nav-short">anteriores</span></span> <span aria-hidden="true">&rarr;</span></span>{% endif %}</div>
+	</nav>
+	</div><!-- .pagination-wrapper -->
+{% endif %}

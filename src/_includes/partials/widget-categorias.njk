@@ -1,0 +1,9 @@
+<div class="widget widget_categories"><div class="widget-content"><h2 class="widget-title subheading heading-size-3">Categorías</h2><nav aria-label="Categorías">
+			<ul>
+			{%- for s, nombre in nombres_categorias %}
+					<li class="cat-item cat-item-{{ s }}"><a href="/post/category/{{ s }}/">{{ nombre }}</a>
+</li>
+			{%- endfor %}
+			</ul>
+
+			</nav></div></div>

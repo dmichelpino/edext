@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+title: Buscar
+permalink: /buscar/
+clases_body: "search custom-background wp-custom-logo wp-embed-responsive wp-theme-twentytwenty wp-child-theme-twentytwenty-child es-ES enable-search-modal has-no-pagination showing-comments show-avatars footer-top-visible"
+---
+<header class="archive-header has-text-align-center header-footer-group">
+	<div class="archive-header-inner section-inner medium">
+		<h1 class="archive-title"><span class="color-accent">Buscar:</span> <span id="termino-busqueda"></span></h1>
+	</div>
+</header>
+<div class="section-inner medium" style="padding: 4rem 0;">
+	<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+	<div id="buscador"></div>
+</div>
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>
+	window.addEventListener('DOMContentLoaded', function () {
+		var q = new URLSearchParams(location.search).get('q') || '';
+		document.getElementById('termino-busqueda').textContent = q ? '«' + q + '»' : '';
+		var ui = new PagefindUI({ element: '#buscador', showSubResults: true, showImages: false,
+			translations: { placeholder: 'Buscar…', zero_results: 'No hay resultados para [SEARCH_TERM]', many_results: '[COUNT] resultados para [SEARCH_TERM]', one_result: '[COUNT] resultado para [SEARCH_TERM]', load_more: 'Más resultados', search_label: 'Buscar en la web', clear_search: 'Borrar' } });
+		if (q) ui.triggerSearch(q);
+	});
+</script>

@@ -1,0 +1,11 @@
+<div class="widget widget_recent_entries"><div class="widget-content">
+		<h2 class="widget-title subheading heading-size-3">Entradas recientes</h2><nav aria-label="Entradas recientes">
+		<ul>
+		{%- for e in collections.entradas | head(10) %}
+											<li>
+					<a href="{{ e.url }}">{{ e.data.title }}</a>
+									</li>
+		{%- endfor %}
+					</ul>
+
+		</nav></div></div>
