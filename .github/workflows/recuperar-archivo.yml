@@ -1,7 +1,7 @@
 name: Recuperar web antigua del archivo
 
-# Se ejecuta al subir cambios a la rama "recuperar-archivo" (o a mano desde la pestaña Actions).
-# Descarga páginas, imágenes y PDFs desde web.archive.org y los guarda en la carpeta archivo/ de esa rama.
+# Descarga en paralelo (12 trabajos) las imágenes y documentos que faltan en archivo/
+# y los guarda todos juntos en esta rama.
 on:
   push:
     branches: [recuperar-archivo]
@@ -11,23 +11,46 @@ permissions:
   contents: write
 
 jobs:
-  recuperar:
+  bajar:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Descargar del archivo
+      - name: Descargar parte ${{ matrix.parte }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
-          python scripts/recuperar_archivo.py
+          mkdir -p nuevo && cd nuevo
+          cp -r ../scripts .
+          python scripts/recuperar_archivo.py scripts/pendientes-${{ matrix.parte }}.json || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.parte }}
+          path: nuevo/archivo
+          if-no-files-found: ignore
+
+  juntar:
+    needs: bajar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: partes
       - name: Guardar en la rama
         run: |
+          mkdir -p archivo
+          for d in partes/*/; do cp -rn "$d"* archivo/ 2>/dev/null || true; done
+          cat archivo/fallos.txt 2>/dev/null | head -50 || true
+          rm -f archivo/fallos.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
           git add archivo
-          git commit -m "Copia de la web antigua desde web.archive.org [skip ci]" || echo "Nada nuevo"
+          git commit -q -m "Archivo: recursos descargados en paralelo [skip ci]" || echo "Nada nuevo"
           git push

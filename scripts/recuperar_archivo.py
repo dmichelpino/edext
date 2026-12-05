@@ -21,15 +21,17 @@ def fetch(path):
     last = None
     for ts in TIMESTAMPS:
         url = f"https://web.archive.org/web/{ts}id_/{HOST}{path}"
-        for attempt in range(2):
+        for attempt in range(4):
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "edext-recuperacion/1.0"})
-                with urllib.request.urlopen(req, timeout=90) as r:
+                with urllib.request.urlopen(req, timeout=120) as r:
                     return r.read()
             except urllib.error.HTTPError as e:
                 last = f"{e.code}"
                 if e.code == 404:
                     break
+                if e.code == 429:
+                    time.sleep(int(e.headers.get("Retry-After", "30") or 30))
             except Exception as e:  # noqa: BLE001
                 last = repr(e)
             time.sleep(3 * (attempt + 1))
@@ -63,12 +65,16 @@ def guardar(msg):
 
 
 def main():
-    urls = json.load(open("scripts/archivo-urls.json", encoding="utf-8"))
-    items = [(a, False) for a in urls["assets"]] + [(p, True) for p in urls["pages"]]
+    if len(sys.argv) > 1:  # lista concreta de recursos (trabajo en paralelo)
+        items = [(a, False) for a in json.load(open(sys.argv[1], encoding="utf-8"))]
+        os.environ.pop("GITHUB_ACTIONS", None)  # sin commits intermedios
+    else:
+        urls = json.load(open("scripts/archivo-urls.json", encoding="utf-8"))
+        items = [(a, False) for a in urls["assets"]] + [(p, True) for p in urls["pages"]]
     fails = []
     lote = 20
     for i in range(0, len(items), lote):
-        with ThreadPoolExecutor(max_workers=4) as ex:
+        with ThreadPoolExecutor(max_workers=2) as ex:
             futures = [ex.submit(job, it) for it in items[i:i + lote]]
             for fut in futures:
                 try:
